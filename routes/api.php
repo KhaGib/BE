@@ -2,22 +2,22 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\UserController;
-use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\ProductController;
-use App\Http\Controllers\Api\RamController;
-use App\Http\Controllers\Api\StorageController;
-use App\Http\Controllers\Api\AddressController;
-use App\Http\Controllers\Api\CommentController;
-use App\Http\Controllers\Api\OrderController;
-use App\Http\Controllers\Api\OrderdetailController;
-use App\Http\Controllers\Api\PaymentController;
-use App\Http\Controllers\Api\ProductImage;
-use App\Http\Controllers\Api\ProductVariantController;
-use App\Http\Controllers\Api\SearchController;
-use App\Http\Controllers\Api\VoucherController;
-use App\Http\Controllers\Api\CartController;
-
+use App\Http\Controllers\Api\User\UserController;
+use App\Http\Controllers\Api\User\AuthController;
+use App\Http\Controllers\Api\User\ProductController;
+use App\Http\Controllers\Api\User\RamController;
+use App\Http\Controllers\Api\User\StorageController;
+use App\Http\Controllers\Api\User\AddressController;
+use App\Http\Controllers\Api\User\CommentController;
+use App\Http\Controllers\Api\User\OrderController;
+use App\Http\Controllers\Api\User\OrderdetailController;
+use App\Http\Controllers\Api\User\PaymentController;
+use App\Http\Controllers\Api\User\ProductImage;
+use App\Http\Controllers\Api\User\ProductVariantController;
+use App\Http\Controllers\Api\User\SearchController;
+use App\Http\Controllers\Api\User\VoucherController;
+use App\Http\Controllers\Api\User\CartController;
+use App\Http\Controllers\Api\User\MailController;
 
 /*
 |--------------------------------------------------------------------------
@@ -147,3 +147,6 @@ Route::prefix('cart')->group(function () {
     Route::delete('/{variantId}', [CartController::class, 'remove'])->where('variantId', '[0-9]+')->name('cart.remove');
     Route::delete('/', [CartController::class, 'clear'])->name('cart.clear');
 });
+// Route::post('/send-mail', [\App\Http\Controllers\Api\MailController::class, 'send']);
+// Route::prefix('mail')->group(function)
+Route::post('/send-mail', [MailController::class, 'sendMail']);
